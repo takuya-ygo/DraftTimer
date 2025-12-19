@@ -1,0 +1,6 @@
+C:\Users\numbe\source\repos\DraftTimer\DraftTimer\publish-single\D3DCompiler_47_cor3.dll
+C:\Users\numbe\source\repos\DraftTimer\DraftTimer\publish-single\PenImc_cor3.dll
+C:\Users\numbe\source\repos\DraftTimer\DraftTimer\publish-single\PresentationNative_cor3.dll
+C:\Users\numbe\source\repos\DraftTimer\DraftTimer\publish-single\vcruntime140_cor3.dll
+C:\Users\numbe\source\repos\DraftTimer\DraftTimer\publish-single\wpfgfx_cor3.dll
+C:\Users\numbe\source\repos\DraftTimer\DraftTimer\publish-single\DraftTimer.exe
