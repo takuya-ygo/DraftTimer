@@ -11,7 +11,7 @@ permissions:
 jobs:
   release:
     if: >-
-      github.event.before == '1e2296492db5517feebeed4cd078b8961348a14c' &&
+      github.event.before == 'c74f16d358b74a9792c8bfbeb4f4125432969f85' &&
       github.event.head_commit.message == 'Release v1.1.0'
     runs-on: windows-latest
     permissions:
