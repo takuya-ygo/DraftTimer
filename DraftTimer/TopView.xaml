@@ -1,0 +1,25 @@
+﻿<UserControl x:Class="DraftTimer.TopView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid>
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="320">
+
+            <TextBlock Text="Draft Timer"
+                       FontSize="32"
+                       FontWeight="Bold"
+                       TextAlignment="Center"
+                       Margin="0,0,0,28"/>
+
+            <!-- メイン操作 -->
+            <Button Content="タイマー選択"   Height="40" Margin="0,0,0,18" Click="Settings_Click"/>
+
+            <!-- サブ操作（少し離す） -->
+            <Button Content="全体設定" Height="40" Margin="0,0,0,18" Click="GlobalSettings_Click"/>
+
+            <!-- アプリ終了（さらに離す） -->
+            <Button Content="終了" Height="40" Margin="0,6,0,0" Click="Exit_Click"/>
+
+        </StackPanel>
+    </Grid>
+</UserControl>

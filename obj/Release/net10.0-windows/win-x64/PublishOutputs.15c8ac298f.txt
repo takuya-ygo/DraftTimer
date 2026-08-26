@@ -1,5 +1,0 @@
-C:\Users\numbe\source\repos\DraftTimer\DraftTimer\publish-test\DraftTimer.exe
-C:\Users\numbe\source\repos\DraftTimer\DraftTimer\publish-test\DraftTimer.dll
-C:\Users\numbe\source\repos\DraftTimer\DraftTimer\publish-test\DraftTimer.deps.json
-C:\Users\numbe\source\repos\DraftTimer\DraftTimer\publish-test\DraftTimer.runtimeconfig.json
-C:\Users\numbe\source\repos\DraftTimer\DraftTimer\publish-test\System.Speech.dll

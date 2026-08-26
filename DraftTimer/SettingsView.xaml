@@ -1,0 +1,212 @@
+﻿<UserControl x:Class="DraftTimer.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:DraftTimer"
+             Loaded="SettingsView_Loaded">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+            <Grid Margin="20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="350"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="350"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- タイトルと時間の目安 -->
+                <StackPanel Grid.Row="0" Grid.Column="0">
+                    <TextBlock Text="タイマー設定"
+                               Style="{StaticResource TimerSettingsTitleStyle}"/>
+
+                    <Border Style="{StaticResource TimerSettingsEstimateBorderStyle}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="時間の目安：" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="EstimatedTimeText" Text="約0分" FontWeight="Bold"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- 左側の入力領域 -->
+                <StackPanel Grid.Row="1" Grid.Column="0">
+
+            <!-- タイマー名 -->
+            <TextBlock Text="タイマー名"/>
+            <TextBox x:Name="TimerNameBox"
+                     Margin="0,5,0,15"/>
+
+            <!-- 1パックのカード枚数 -->
+            <TextBlock Text="カード枚数/パック"/>
+            <ComboBox x:Name="CardCountCombo"
+                      ItemsSource="{x:Static local:TimerSettingsEditorShared.CardCountOptions}"
+                      SelectedIndex="14"
+                      Style="{StaticResource TimerSettingsPrimaryComboStyle}"
+                      SelectionChanged="CardCountCombo_SelectionChanged"/>
+            <!-- 使用パック数 -->
+            <TextBlock Text="使用パック数/人"/>
+            <ComboBox x:Name="PackCountCombo"
+                      ItemsSource="{x:Static local:TimerSettingsEditorShared.PackCountOptions}"
+                      SelectedIndex="2"
+                      Style="{StaticResource TimerSettingsComboStyle}"
+                      SelectionChanged="PackCountCombo_SelectionChanged"/>
+
+            <!-- 1ピックで獲得する枚数 -->
+            <TextBlock Text="１ピックで獲得するカードの枚数"/>
+            <ComboBox x:Name="CardsPerPickCombo"
+                      ItemsSource="{x:Static local:TimerSettingsEditorShared.CardsPerPickOptions}"
+                      Style="{StaticResource TimerSettingsComboStyle}"
+                      SelectionChanged="CardsPerPickCombo_SelectionChanged"/>
+            
+            <!-- パック間インターバル -->
+            <StackPanel x:Name="IntervalPanel" Margin="0,0,0,15" Visibility="Collapsed">
+                <TextBlock Text="パック間インターバル（秒）" Margin="0,0,0,5"/>
+                <StackPanel x:Name="IntervalInputs"/>
+            </StackPanel>
+
+
+            <!-- パック回し設定 -->
+            <GroupBox Header="回す方向" Style="{StaticResource TimerSettingsDirectionGroupStyle}">
+                <StackPanel Margin="10">
+
+                    <TextBlock Text="方向の仕様" Margin="0,0,0,4"/>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                        <RadioButton x:Name="DirectionAlternateRadio"
+                         Content="交互（パックごと）"
+                         Margin="0,0,16,0"
+                         Checked="DirectionMode_Checked"/>
+                        <RadioButton x:Name="DirectionFixedRadio"
+                         Content="固定"
+                         Checked="DirectionMode_Checked"/>
+                    </StackPanel>
+
+                    <TextBlock Text="初期方向" Margin="0,0,0,4"/>
+
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton x:Name="InitialLeftRadio"
+                         Content="左"
+                         Margin="0,0,16,0"
+                         Checked="InitialDirection_Checked"/>
+                        <RadioButton x:Name="InitialRightRadio"
+                         Content="右"
+                         Checked="InitialDirection_Checked"/>
+                    </StackPanel>
+
+                    <TextBlock x:Name="DirectionPreviewText"
+                               Style="{StaticResource TimerSettingsPreviewStyle}"/>
+
+                </StackPanel>
+            </GroupBox>
+
+            </StackPanel>
+
+            <!-- 右側 -->
+            <StackPanel Grid.Row="1" Grid.Column="2">
+            
+            <!-- デッキ構築時間 -->
+            <TextBlock Text="デッキ構築時間（分）"/>
+            <ComboBox x:Name="DeckBuildMinutesCombo"
+                      ItemsSource="{x:Static local:TimerSettingsEditorShared.DeckBuildMinuteOptions}"
+                      Style="{StaticResource TimerSettingsComboStyle}"
+                      SelectedIndex="20"
+                      SelectionChanged="DeckBuildMinutesCombo_SelectionChanged"/>
+
+            <!-- 音声選択 --><!--
+            <TextBlock Text="読み上げ音声"/>
+            <ComboBox x:Name="VoiceComboBox"
+          Margin="0,5,0,15"
+          Loaded="VoiceComboBox_Loaded">
+                <ComboBoxItem Content="Microsoft Haruka"/>
+                <ComboBoxItem Content="Microsoft Zira"/>
+            </ComboBox>-->
+
+            <!-- カウント方式 -->
+            <TextBlock Text="カウント方式"/>
+
+            <StackPanel Margin="0,5,0,10">
+                <RadioButton x:Name="FixedRadio"
+                    Content="固定"
+             GroupName="CountType"
+             Checked="CountType_Checked"/>
+
+                <RadioButton x:Name="PerCardRadio"
+                    Content="個別"
+             GroupName="CountType"
+             Checked="CountType_Checked"/>
+
+                <RadioButton x:Name="StepRadio"
+                    Content="階段"
+             GroupName="CountType"
+             Checked="CountType_Checked"/>
+            </StackPanel>
+
+            <!-- 固定 -->
+            <StackPanel x:Name="FixedPanel" Visibility="Collapsed">
+                <TextBlock Text="１ピックの時間（秒）"/>
+
+                <StackPanel Orientation="Horizontal" Margin="0,5,0,15">
+                    <TextBox x:Name="FixedSecondsBox"
+                             Style="{StaticResource TimerSettingsSecondsBoxStyle}"
+                             Text="10"
+                             LostFocus="FixedSecondsBox_LostFocus"/>
+
+                    <TextBlock Text="秒"
+                   Margin="6,0,0,0"
+                   VerticalAlignment="Center"/>
+                </StackPanel>
+            </StackPanel>
+            <!-- 個別 -->
+            <StackPanel x:Name="PerCardPanel" Visibility="Collapsed">
+                <TextBlock Text="ピックごとの秒数" Margin="0,0,0,5"/>
+                <StackPanel x:Name="PerCardInputs"/>
+            </StackPanel>
+
+            <!-- 階段 -->
+            <StackPanel x:Name="StepPanel" Visibility="Collapsed">
+                <TextBlock Text="下駄秒数"/>
+                <TextBox x:Name="BaseSecondsBox"
+                         Style="{StaticResource TimerSettingsStepBoxStyle}"
+                         Text="0"
+                         LostFocus="StepValue_LostFocus"/>
+
+                <TextBlock Text="減少量（秒）"/>
+                <TextBox x:Name="StepDecreaseBox"
+                         Style="{StaticResource TimerSettingsStepBoxStyle}"
+                         Text="3"
+                         LostFocus="StepValue_LostFocus"/>
+
+                <TextBlock x:Name="StepPreviewText"
+                           Style="{StaticResource TimerSettingsStepPreviewStyle}"/>
+            </StackPanel>
+            <!-- ★ここを追加：余白 -->
+            <StackPanel Height="16"/>
+            </StackPanel>
+
+            </Grid>
+        </ScrollViewer>
+
+        <!-- ボタン（下部に固定） -->
+        <Grid Grid.Row="1" Margin="20,10,20,20">
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right">
+
+                <Button Content="保存"
+                        Style="{StaticResource TimerSettingsActionButtonStyle}"
+                        Margin="0,0,10,0"
+                        Click="Save_Click"/>
+
+                <Button Content="キャンセル"
+                        Style="{StaticResource TimerSettingsActionButtonStyle}"
+                        Click="Back_Click"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

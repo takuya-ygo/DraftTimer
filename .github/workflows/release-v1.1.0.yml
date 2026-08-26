@@ -1,0 +1,63 @@
+name: Release v1.1.0
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    if: >-
+      github.event.before == '1e2296492db5517feebeed4cd078b8961348a14c' &&
+      github.event.head_commit.message == 'Release v1.1.0'
+    runs-on: windows-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Run tests
+        run: dotnet test DraftTimer.slnx -c Release -p:TreatWarningsAsErrors=true --verbosity minimal
+
+      - name: Publish and package
+        shell: pwsh
+        run: |
+          $publishPath = Join-Path $env:RUNNER_TEMP 'DraftTimer-v1.1.0-win-x64'
+          $zipPath = Join-Path $env:RUNNER_TEMP 'DraftTimer-v1.1.0-win-x64.zip'
+
+          dotnet publish DraftTimer\DraftTimer.csproj `
+            -c Release `
+            -r win-x64 `
+            --self-contained true `
+            -p:Version=1.1.0 `
+            -p:PublishSingleFile=true `
+            -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:PublishTrimmed=false `
+            -p:PublishReadyToRun=false `
+            -p:DebugType=None `
+            -p:DebugSymbols=false `
+            -o $publishPath
+
+          Compress-Archive -LiteralPath $publishPath -DestinationPath $zipPath -CompressionLevel Optimal
+
+      - name: Create GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $zipPath = Join-Path $env:RUNNER_TEMP 'DraftTimer-v1.1.0-win-x64.zip'
+          gh release create v1.1.0 $zipPath `
+            --repo '${{ github.repository }}' `
+            --target '${{ github.sha }}' `
+            --title 'DraftTimer v1.1.0' `
+            --notes-file RELEASE_NOTES.md

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="DraftTimer/DraftTimer.csproj" />
+  <Project Path="DraftTimer.Tests/DraftTimer.Tests.csproj" />
+</Solution>
